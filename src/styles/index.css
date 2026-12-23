@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-party-night: #090617;
+  --color-party-violet: #1A0B33;
+  --color-party-magenta: #8B1358;
+  --color-party-pink: #FF3E7F;
+  --color-party-gold: #FFC83D;
+  --color-party-amber: #FF9F1C;
+  --color-party-cream: #FFF8EE;
+
+  --font-display: 'Space Grotesk', 'Outfit', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  --font-serif: 'Outfit', sans-serif;
+  --font-script: 'Outfit', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #090617;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.intro-locked,
+  body.intro-locked {
+    overflow: hidden;
+    height: 100%;
+  }
+}
+
+:root {
+  --text-hero-title: clamp(38px, 6.2vw, 70px);
+  --text-sec-title: clamp(28px, 4.1vw, 44px);
+}
+
+.party-stage-bg {
+  background:
+    radial-gradient(ellipse 75% 48% at 20% 0%, rgba(255, 62, 127, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 48% at 80% 0%, rgba(255, 200, 61, 0.18) 0%, transparent 65%),
+    linear-gradient(180deg, #090617 0%, #15092B 52%, #090617 100%);
+}
+
+.party-velvet-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 19, 88, 0.34) 0%, transparent 72%),
+    linear-gradient(180deg, #0D0720 0%, #1A0B33 55%, #090617 100%);
+}
+
+.party-neon-card {
+  border: 1.5px solid rgba(255, 200, 61, 0.45);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 62, 127, 0.16),
+    0 18px 46px rgba(4, 2, 14, 0.65);
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes laser-sweep {
+  0%, 100% {
+    transform: rotate(-14deg) scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: rotate(14deg) scale(1.08);
+    opacity: 0.68;
+  }
+}
+
+.party-laser-left {
+  transform-origin: top center;
+  animation: laser-sweep 6s ease-in-out infinite;
+}
+
+.party-laser-right {
+  transform-origin: top center;
+  animation: laser-sweep 7s ease-in-out infinite reverse;
+}
+
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.audio-bar-1 { animation: eq-bar 0.65s ease-in-out infinite; }
+.audio-bar-2 { animation: eq-bar 0.48s ease-in-out 0.15s infinite; }
+.audio-bar-3 { animation: eq-bar 0.78s ease-in-out 0.25s infinite; }
+.audio-bar-4 { animation: eq-bar 0.56s ease-in-out 0.08s infinite; }
+
+@keyframes button-shimmer {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(240%) skewX(-20deg); }
+}
+
+.cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  animation: button-shimmer 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .party-laser-left,
+  .party-laser-right,
+  .cta-shimmer::after,
+  .audio-bar-1,
+  .audio-bar-2,
+  .audio-bar-3,
+  .audio-bar-4 {
+    animation: none !important;
+  }
+}
