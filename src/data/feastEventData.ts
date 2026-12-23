@@ -126,12 +126,12 @@ export const feastEventData: FeastEventConfig = {
       // Delicious Main Course
       {
         id: 'biryani',
-        name: 'Biryani',
+        name: 'Veg Dum Biryani',
         category: 'mains',
-        diet: 'non-veg',
+        diet: 'veg',
         highlight: true,
-        note: 'Slow-cooked royal aromatic dum biryani',
-        image: '/images/dishes/biryani.webp',
+        note: 'Slow-cooked royal aromatic vegetable dum biryani with saffron & spices',
+        image: '/images/dishes/veg-biryani.webp',
       },
       {
         id: 'chilli-chicken',
