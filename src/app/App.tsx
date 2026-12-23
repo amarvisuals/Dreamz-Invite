@@ -93,6 +93,17 @@ export const App: React.FC = () => {
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Replay Invitation</span>
               </button>
+              <p className="mt-5 font-sans text-[11px] tracking-wide text-[#F3DFC2]/55">
+                Created by{' '}
+                <a
+                  href="https://avstudio.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-[#E5B34B]/35 hover:text-[#F5D06F] transition"
+                >
+                  AV Studio · avstudio.in
+                </a>
+              </p>
             </footer>
 
             {!introOpen && <FloatingAudioButton />}
