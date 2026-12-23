@@ -5,6 +5,7 @@ export interface MenuCategoryItem {
   diet: 'veg' | 'non-veg';
   highlight?: boolean;
   note: string;
+  image: string;
 }
 
 export interface StageActItem {

@@ -86,7 +86,7 @@ export const feastEventData: FeastEventConfig = {
     subtext: 'Every favorite from the poster — served hot and fresh for all attendees.',
     spreadImage: '/images/feast-biryani-spread.webp',
     items: [
-      // Special Starters
+      // Special Starters (replace images anytime in public/images/dishes/*.webp)
       {
         id: 'gupchup',
         name: 'Special Gupchup',
@@ -94,6 +94,7 @@ export const feastEventData: FeastEventConfig = {
         diet: 'veg',
         highlight: true,
         note: 'Crispy puris with tangy spiced mint-tamarind water',
+        image: '/images/dishes/gupchup.webp',
       },
       {
         id: 'manchurian',
@@ -102,6 +103,7 @@ export const feastEventData: FeastEventConfig = {
         diet: 'veg',
         highlight: true,
         note: 'Crispy wok-tossed dumplings in rich garlic-soy glaze',
+        image: '/images/dishes/manchurian.webp',
       },
       // Featured Rice
       {
@@ -111,6 +113,7 @@ export const feastEventData: FeastEventConfig = {
         diet: 'veg',
         highlight: true,
         note: 'Fragrant saffron basmati layered with garden vegetables',
+        image: '/images/dishes/veg-biryani.webp',
       },
       {
         id: 'rice',
@@ -118,6 +121,7 @@ export const feastEventData: FeastEventConfig = {
         category: 'rice',
         diet: 'veg',
         note: 'Fluffy aromatic long-grain rice',
+        image: '/images/dishes/rice.webp',
       },
       // Delicious Main Course
       {
@@ -127,6 +131,7 @@ export const feastEventData: FeastEventConfig = {
         diet: 'non-veg',
         highlight: true,
         note: 'Slow-cooked royal aromatic dum biryani',
+        image: '/images/dishes/biryani.webp',
       },
       {
         id: 'chilli-chicken',
@@ -135,6 +140,7 @@ export const feastEventData: FeastEventConfig = {
         diet: 'non-veg',
         highlight: true,
         note: 'Fiery Indo-Chinese glazed chicken with bell peppers',
+        image: '/images/dishes/chilli-chicken.webp',
       },
       {
         id: 'mushroom-chilli',
@@ -142,6 +148,7 @@ export const feastEventData: FeastEventConfig = {
         category: 'mains',
         diet: 'veg',
         note: 'Crisp button mushrooms tossed in smoky chilli sauce',
+        image: '/images/dishes/mushroom-chilli.webp',
       },
       {
         id: 'kashmiri-aloo',
@@ -149,6 +156,7 @@ export const feastEventData: FeastEventConfig = {
         category: 'mains',
         diet: 'veg',
         note: 'Velvety spiced baby potatoes in rich aromatic gravy',
+        image: '/images/dishes/kashmiri-aloo.webp',
       },
       {
         id: 'salad',
@@ -156,6 +164,7 @@ export const feastEventData: FeastEventConfig = {
         category: 'mains',
         diet: 'veg',
         note: 'Crisp garden cucumber, carrot, onion & lemon',
+        image: '/images/dishes/salad.webp',
       },
       {
         id: 'papad',
@@ -163,6 +172,7 @@ export const feastEventData: FeastEventConfig = {
         category: 'mains',
         diet: 'veg',
         note: 'Golden crisp traditional accompaniment',
+        image: '/images/dishes/papad.webp',
       },
     ],
   },
@@ -216,13 +226,13 @@ export const feastEventData: FeastEventConfig = {
     venueName: 'Dreamz Computer Institute Campus',
     venueAddress: 'Main Campus Celebration Courtyard (Update exact street address in feastEventData.ts)',
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Dreamz+Computer+Institute',
-    whatsappNumber: '919800000000',
+    whatsappNumber: '919778574594',
     maxPasses: 5,
   },
   music: {
-    trackTitle: 'Dreamz Party Groove',
-    audioSrc: '/audio/dreamz-gala-celebration.mp3',
-    defaultVolume: 0.52,
+    trackTitle: 'Theri — Celebration BGM',
+    audioSrc: '/audio/theri-bus-love-bgm.mp4',
+    defaultVolume: 0.55,
     enableSfx: true,
   },
 };
