@@ -192,7 +192,7 @@ export const feastEventData: FeastEventConfig = {
       {
         id: 'mem-1',
         src: '/images/campus-memories-1.webp',
-        alt: 'Students celebrating together on the Dreamz stage night',
+        alt: 'Students celebrating together on the Dreamz celebration stage',
         caption: 'Stage Lights, Music & Smiles',
         badge: 'Stage Memories',
       },

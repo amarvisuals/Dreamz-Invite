@@ -118,7 +118,7 @@ export const FeastHeroSection: React.FC<{ stageReady: boolean }> = ({ stageReady
         >
           GRAND FEAST
           <span className="block font-heading font-extrabold text-white mt-1.5 tracking-wide" style={{ fontSize: 'clamp(30px, 5.2vw, 56px)' }}>
-            CELEBRATION NIGHT
+            DAY CELEBRATION
           </span>
         </motion.h1>
 
