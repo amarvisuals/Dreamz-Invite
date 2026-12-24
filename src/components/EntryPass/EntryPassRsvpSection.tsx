@@ -14,7 +14,6 @@ const PASS_OUT_YEARS = [
   '2019',
   '2018',
   '2017',
-  '2016',
 ];
 
 export const EntryPassRsvpSection: React.FC = () => {
