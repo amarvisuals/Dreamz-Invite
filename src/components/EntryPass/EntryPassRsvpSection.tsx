@@ -2,9 +2,25 @@ import React, { useState } from 'react';
 import { CalendarPlus, CheckCircle2, MapPin, Send, Ticket } from 'lucide-react';
 import { feastEventData } from '../../data/feastEventData';
 
+const PASS_OUT_YEARS = [
+  'Current Student (2026)',
+  '2026',
+  '2025',
+  '2024',
+  '2023',
+  '2022',
+  '2021',
+  '2020',
+  '2019',
+  '2018',
+  '2017',
+  '2016',
+];
+
 export const EntryPassRsvpSection: React.FC = () => {
   const { passRsvp, institute, meta } = feastEventData;
   const [studentName, setStudentName] = useState('');
+  const [passOutYear, setPassOutYear] = useState('');
   const [batchName, setBatchName] = useState('');
   const [diet, setDiet] = useState<'Veg' | 'Non-Veg'>('Veg');
   const [passes, setPasses] = useState(1);
@@ -14,15 +30,16 @@ export const EntryPassRsvpSection: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!studentName.trim()) return;
+    if (!studentName.trim() || !passOutYear) return;
     setConfirmed(true);
   };
 
   const handleWhatsApp = () => {
     const text = [
-      `Hello! Confirming my Entry Pass for ${institute.name} — Grand Feast Celebration (27th Dec 2026):`,
+      `Hello! Confirming my Entry Pass for ${institute.name} — Grand Feast Day Celebration (27th Dec 2026):`,
       `Name: ${studentName.trim() || 'Student'}`,
-      batchName.trim() ? `Batch/Course: ${batchName.trim()}` : null,
+      `Pass-Out Year: ${passOutYear}`,
+      batchName.trim() ? `Course/Batch: ${batchName.trim()}` : null,
       `Preference: ${diet}`,
       `Passes: ${passes} (Entry Fee: ₹${totalFee}/-)`,
     ]
@@ -131,7 +148,8 @@ export const EntryPassRsvpSection: React.FC = () => {
                   See You at the Party, {studentName}!
                 </h3>
                 <p className="mt-2 font-sans text-sm text-purple-100">
-                  Reserved {passes} {passes === 1 ? 'pass' : 'passes'} ({diet}) · Total Entry Fee:{' '}
+                  Reserved {passes} {passes === 1 ? 'pass' : 'passes'} ({diet}) · Batch Year:{' '}
+                  <strong className="text-[#FFC83D]">{passOutYear}</strong> · Total Entry Fee:{' '}
                   <strong className="text-[#FFC83D]">₹{totalFee}/-</strong>
                 </p>
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -171,6 +189,28 @@ export const EntryPassRsvpSection: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
+                    <label htmlFor="pass-out-year" className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
+                      Pass-Out / Batch Year *
+                    </label>
+                    <select
+                      id="pass-out-year"
+                      required
+                      value={passOutYear}
+                      onChange={(e) => setPassOutYear(e.target.value)}
+                      className="w-full min-h-[46px] rounded-xl border border-[#FFC83D]/45 bg-[#090617] px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#FFC83D]"
+                    >
+                      <option value="" disabled>
+                        Select pass-out year
+                      </option>
+                      {PASS_OUT_YEARS.map((yr) => (
+                        <option key={yr} value={yr}>
+                          {yr}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
                     <label htmlFor="batch-name" className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
                       Course / Batch (Optional)
                     </label>
@@ -183,7 +223,9 @@ export const EntryPassRsvpSection: React.FC = () => {
                       className="w-full min-h-[46px] rounded-xl border border-[#FFC83D]/45 bg-[#090617]/80 px-4 py-2.5 text-sm text-white placeholder:text-purple-300/45 focus:outline-none focus:ring-2 focus:ring-[#FFC83D]"
                     />
                   </div>
+                </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="pass-count" className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
                       Number of Passes
@@ -204,27 +246,27 @@ export const EntryPassRsvpSection: React.FC = () => {
                       })}
                     </select>
                   </div>
-                </div>
 
-                <div>
-                  <span className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
-                    Feast Preference
-                  </span>
-                  <div className="grid grid-cols-2 gap-3">
-                    {(['Veg', 'Non-Veg'] as const).map((option) => (
-                      <button
-                        key={option}
-                        type="button"
-                        onClick={() => setDiet(option)}
-                        className={`min-h-[44px] rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer ${
-                          diet === option
-                            ? 'bg-gradient-to-r from-[#FF3E7F] to-[#FFC83D] text-[#090617] border-transparent'
-                            : 'bg-[#090617]/80 text-white border-[#FFC83D]/40 hover:bg-[#2B1252]'
-                        }`}
-                      >
-                        {option === 'Veg' ? 'Veg Feast' : 'Non-Veg Feast'}
-                      </button>
-                    ))}
+                  <div>
+                    <span className="block text-xs font-bold uppercase tracking-wider text-purple-200 mb-1.5">
+                      Feast Preference
+                    </span>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {(['Veg', 'Non-Veg'] as const).map((option) => (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => setDiet(option)}
+                          className={`min-h-[46px] rounded-xl border text-xs sm:text-sm font-bold transition cursor-pointer ${
+                            diet === option
+                              ? 'bg-gradient-to-r from-[#FF3E7F] to-[#FFC83D] text-[#090617] border-transparent'
+                              : 'bg-[#090617]/80 text-white border-[#FFC83D]/40 hover:bg-[#2B1252]'
+                          }`}
+                        >
+                          {option === 'Veg' ? 'Veg Feast' : 'Non-Veg'}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
